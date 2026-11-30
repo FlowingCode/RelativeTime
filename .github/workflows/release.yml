@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       dry-run:
-        description: Dry run (release:prepare -DdryRun=true, nothing is pushed or deployed)
+        description: Dry run (-DdryRun=true, nothing is pushed or deployed)
         type: boolean
         default: true
       release-version:
@@ -15,6 +15,10 @@ on:
         required: false
       development-version:
         description: Next development version (leave empty for the default)
+        type: string
+        required: false
+      tag:
+        description: Existing tag to upload again (only release:perform runs; leave empty for a normal release)
         type: string
         required: false
 
@@ -28,6 +32,7 @@ jobs:
       dry-run: ${{ inputs.dry-run }}
       release-version: ${{ inputs.release-version }}
       development-version: ${{ inputs.development-version }}
+      tag: ${{ inputs.tag }}
     secrets: inherit
 
   # The release pushes the next development version with GITHUB_TOKEN, which does not
